@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "@fontsource/noto-serif-tc": "^5.3.2",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "three": "^0.180.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build.mjs",
+    "sync": "node sync.mjs",
+    "icons": "node icons.mjs && node precache.mjs",
+    "test": "node pwa-test.mjs && node test.mjs",
+    "test:pwa": "node pwa-test.mjs"
+  }
+}

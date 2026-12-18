@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>新聞時光膠囊 ｜ 楊梅高中</title>
+<meta name="theme-color" content="#112421">
+<meta name="description" content="在楊梅高中的 3D 新聞檔案室，打開年份膠囊，翻閱歷年校園新聞剪報。">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="梅高新聞">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" sizes="192x192" href="public/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="public/icons/apple-touch-icon.png">
+<script defer src="./pwa.js"></script>
+<link rel="stylesheet" href="public/fonts.css">
+<link rel="stylesheet" href="public/style.css">
+</head>
+<body>
+<main>
+<div id="room"></div>
+<canvas id="world" aria-label="3D 新聞檔案室，可拖曳旋轉及縮放"></canvas>
+<header>
+<div class="brand"><img src="public/校徽.jpg" alt="梅高校徽"><div>楊梅高中<small>Yangmei High School</small></div></div>
+<nav>
+<button data-icon="mute" id="sound" aria-label="開啟音效"></button>
+<button data-icon="help" id="help" aria-label="操作說明"></button>
+<button data-icon="full" id="full" aria-label="全螢幕"></button>
+<button data-icon="reset" id="reset"><span>回到全景</span></button>
+</nav>
+</header>
+<section id="hero">
+<h1>新聞時光膠囊</h1>
+<p><i></i>點選年份膠囊，翻閱當年剪報<i></i></p>
+</section>
+<button id="guide" aria-label="詢問檔案員"><span data-icon="chat"></span></button>
+<button class="arrow" data-icon="left" id="prev" aria-label="前一年"></button>
+<button class="arrow" data-icon="right" id="next" aria-label="後一年"></button>
+<div id="fallback" hidden></div>
+<div id="time" aria-label="年份時間軸"></div>
+<footer>
+<button data-icon="grid" id="overview">年份總覽</button>
+<div class="tips"><span data-icon="rotate">拖曳旋轉</span><span data-icon="mouse">滾輪縮放</span><span data-icon="hand">點選開啟</span></div>
+<button data-icon="chart" id="stats">典藏統計</button>
+</footer>
+<div id="connection" role="status" hidden>離線瀏覽</div>
+<div id="toast" role="status"></div>
+</main>
+<dialog id="panel" aria-labelledby="panel-title"><div class="inner"><div class="top"><h2 id="panel-title"></h2><button class="close" data-icon="close" aria-label="關閉"></button></div><div id="content"></div></div></dialog>
+<dialog id="viewer" aria-labelledby="doc-title"><div class="inner"><div class="top"><button data-icon="left" aria-label="回到剪報清單"></button><h3 id="doc-title"></h3><a target="_blank" rel="noopener" data-icon="external" aria-label="在 Google Drive 開啟"><span>另開視窗</span></a></div><iframe title="剪報原檔預覽" allow="fullscreen"></iframe></div></dialog>
+<script src="public/catalog.js"></script>
+<script src="public/app.js"></script>
+</body></html>
